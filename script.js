@@ -1,0 +1,203 @@
+﻿/**
+ * Guia Visual de Treinos 2.0 — Scripts otimizados (Low Ticket / Mobile-First)
+ *
+ * Configure abaixo os links reais do seu checkout (Kiwify, Hotmart, Eduzz, Stripe, etc.).
+ */
+const CHECKOUT_URLS = {
+  essencial: "",        // Plano Essencial — R$ 14,90
+  premium: "",          // Plano Completo — R$ 27,90
+  premiumDesconto: ""   // Plano Completo no Popup de Upsell — R$ 22,00
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Ano dinâmico no rodapé
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // 2. Cronômetro Regressivo sincronizado com o fuso de Brasília (America/Sao_Paulo)
+  // Conta até 23:59:59 do dia atual em Brasília e reinicia automaticamente à meia-noite.
+  const timerEl = document.getElementById("brasilia-timer");
+  if (timerEl) {
+    const brTimeFormatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "America/Sao_Paulo",
+      hour12: false,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const updateBrasiliaTimer = () => {
+      const parts = brTimeFormatter.formatToParts(new Date());
+      const hours = Number(parts.find((p) => p.type === "hour")?.value || 0) % 24;
+      const minutes = Number(parts.find((p) => p.type === "minute")?.value || 0);
+      const seconds = Number(parts.find((p) => p.type === "second")?.value || 0);
+
+      const secondsElapsedToday = hours * 3600 + minutes * 60 + seconds;
+      const totalDaySeconds = 24 * 3600 - 1; // 23:59:59
+      let remaining = totalDaySeconds - secondsElapsedToday;
+      if (remaining < 0) remaining = totalDaySeconds;
+
+      const remH = Math.floor(remaining / 3600);
+      const remM = Math.floor((remaining % 3600) / 60);
+      const remS = remaining % 60;
+
+      timerEl.textContent = `${pad(remH)}:${pad(remM)}:${pad(remS)}`;
+    };
+
+    updateBrasiliaTimer();
+    setInterval(updateBrasiliaTimer, 1000);
+  }
+
+  // 3. Scroll Reveal leve via IntersectionObserver (Hero já inicia visível)
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-revealed"));
+  }
+
+  // 4. FAQ em Acordeão Exclusivo (apenas 1 resposta aberta por vez)
+  const faqTriggers = document.querySelectorAll("#faq-accordion .faq-trigger");
+  faqTriggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const wasOpen = trigger.getAttribute("aria-expanded") === "true";
+
+      faqTriggers.forEach((btn) => {
+        btn.setAttribute("aria-expanded", "false");
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (panel) panel.classList.remove("is-open");
+      });
+
+      if (!wasOpen) {
+        trigger.setAttribute("aria-expanded", "true");
+        const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+        if (panel) panel.classList.add("is-open");
+      }
+    });
+  });
+
+  // 5. Barra fixa mobile após rolar o Hero (esconde quando a seção de Planos está visível)
+  const stickyBar = document.getElementById("mobile-sticky-cta");
+  const heroSection = document.querySelector(".hero");
+  const pricingSection = document.getElementById("planos");
+
+  if (stickyBar && heroSection) {
+    let ticking = false;
+    const updateStickyBar = () => {
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      const pricingRect = pricingSection ? pricingSection.getBoundingClientRect() : null;
+      const inPricingView =
+        pricingRect && pricingRect.top < window.innerHeight * 0.8 && pricingRect.bottom > 100;
+
+      const show = heroBottom < 60 && !inPricingView;
+      stickyBar.classList.toggle("is-visible", show);
+      stickyBar.setAttribute("aria-hidden", String(!show));
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateStickyBar);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    updateStickyBar();
+  }
+
+  // 6. Popup de Downgrade / Upsell acionado EXCLUSIVAMENTE no clique do Plano Básico
+  const btnPlanoBasico = document.getElementById("btn-plano-basico");
+  const upsellModal = document.getElementById("upsell-modal");
+  const upsellClose = document.getElementById("upsell-close");
+
+  const openUpsellModal = () => {
+    if (!upsellModal) return;
+    upsellModal.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeUpsellModal = () => {
+    if (!upsellModal) return;
+    upsellModal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  if (btnPlanoBasico) {
+    btnPlanoBasico.addEventListener("click", (event) => {
+      event.preventDefault();
+      openUpsellModal();
+    });
+  }
+
+  if (upsellClose) {
+    upsellClose.addEventListener("click", closeUpsellModal);
+  }
+
+  if (upsellModal) {
+    upsellModal.addEventListener("click", (event) => {
+      if (event.target === upsellModal) closeUpsellModal();
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && upsellModal && !upsellModal.hidden) {
+      closeUpsellModal();
+    }
+  });
+
+  // 7. Tratamento dos links de checkout
+  const toastEl = document.getElementById("checkout-toast");
+  let toastTimeout;
+
+  const checkoutLabels = {
+    essencial: "Checkout do Plano Essencial (R$ 14,90)",
+    premium: "Checkout do Plano Completo (R$ 27,90)",
+    premiumDesconto: "Checkout do Plano Completo com Desconto (R$ 22,00)"
+  };
+
+  const showToast = (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.hidden = true;
+    }, 4500);
+  };
+
+  document.querySelectorAll("[data-checkout]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const key = link.getAttribute("data-checkout");
+      const url = CHECKOUT_URLS[key];
+
+      if (url) {
+        link.setAttribute("href", url);
+        return; // Redireciona normalmente para o checkout real
+      }
+
+      event.preventDefault();
+      closeUpsellModal();
+      showToast(
+        `${checkoutLabels[key] || "Checkout"} pronto! Configure sua URL real em script.js (CHECKOUT_URLS.${key}).`
+      );
+    });
+  });
+});
+
+

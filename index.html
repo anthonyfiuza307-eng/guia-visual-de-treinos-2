@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Visual de Treinos 2.0 — Pare de Improvisar Seus Treinos</title>
+  <meta
+    name="description"
+    content="Tenha acesso a centenas de exercícios ilustrados, treinos prontos e alternativas organizadas por nível, grupo muscular e objetivo. Consulte pelo celular ou imprima."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra Fixa de Escassez (Horário de Brasília) -->
+  <div class="urgency-bar" id="topo" role="region" aria-label="Contagem regressiva da oferta">
+    <div class="container urgency-bar__inner">
+      <span class="urgency-bar__text">⏱️ Último dia para garantir com desconto — encerra em:</span>
+      <time class="urgency-timer" id="brasilia-timer" aria-live="off">00:00:00</time>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (coluna única centralizada, visível instantaneamente) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__centered">
+        <div class="eyebrow">
+          <span>✨ Oferta especial válida por poucas horas</span>
+        </div>
+
+        <h1 id="hero-title" class="hero__title">
+          PARE DE <span class="text-accent">IMPROVISAR</span> SEUS TREINOS!
+        </h1>
+
+        <p class="hero__lead">
+          Tenha acesso a centenas de exercícios ilustrados, treinos prontos e alternativas organizadas por nível, grupo muscular e objetivo.
+        </p>
+
+        <p class="hero__sub">
+          Tudo em um único guia digital para consultar pelo celular ou imprimir e levar para seus treinos.
+        </p>
+
+        <div class="hero__cta-wrap">
+          <a href="#planos" class="btn btn--primary btn--lg btn--pulse">
+            <span>QUERO MEU ACESSO IMEDIATO AGORA</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+
+          <!-- Bloco compacto de Preço e Prova de Valor -->
+          <div class="hero-offer-proof" aria-label="Resumo da oferta">
+            <div class="hero-offer-proof__price-row">
+              <span class="hero-offer-proof__price">
+                De <s class="price-old">R$ 97,00</s> por apenas <strong class="price-new">R$ 14,90</strong>
+              </span>
+              <span class="discount-badge">85% OFF</span>
+            </div>
+            <ul class="hero-offer-proof__checks">
+              <li><span class="check-inline" aria-hidden="true">✓</span> Envio imediato por e-mail</li>
+              <li><span class="check-inline" aria-hidden="true">✓</span> Pagamento único</li>
+              <li><span class="check-inline" aria-hidden="true">✓</span> 7 dias de garantia</li>
+            </ul>
+          </div>
+        </div>
+
+        <img
+          src="assets/mockup-guia.png"
+          alt="Mockup do Guia Visual de Treinos 2.0 no tablet, celular e fichas de bônus"
+          class="hero-mockup-img"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- DORES SECTION -->
+    <section class="section section--surface" id="dores" aria-labelledby="dores-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-tag section-tag--urgency">VOCÊ SE IDENTIFICA?</span>
+          <h2 id="dores-title" class="section-title">
+            Treinar sem um plano visual custa tempo, confiança e resultados
+          </h2>
+          <p class="section-subtitle">
+            A maioria das pessoas não desiste por preguiça — desiste porque chega na hora de treinar e não sabe exatamente o que fazer.
+          </p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-card reveal">
+            <div class="pain-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 0 0 3.53 21H20.47A2 2 0 0 0 22.18 18L13.71 3.86A2 2 0 0 0 10.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p>
+              Você chega na academia e dá aquele frio na barriga por medo de fazer o exercício errado e achar que todo mundo está olhando.
+            </p>
+          </article>
+
+          <article class="pain-card reveal">
+            <div class="pain-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 8V12L15 15M21 12A9 9 0 1 1 3 12A9 9 0 0 1 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p>
+              Perde tempo juntando dicas soltas na internet e nunca sabe se está treinando do jeito certo para o seu objetivo.
+            </p>
+          </article>
+
+          <article class="pain-card reveal">
+            <div class="pain-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M13 10V3L4 14H11V21L20 10H13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p>
+              Nos dias corridos, acaba desistindo porque não tem um treino curto e prático pronto para executar.
+            </p>
+          </article>
+
+          <article class="pain-card reveal">
+            <div class="pain-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M18.364 5.636A9 9 0 1 1 5.636 18.364M18.364 5.636A9 9 0 0 0 5.636 18.364M18.364 5.636L5.636 18.364" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <p>
+              Fica travado quando um aparelho está ocupado ou quando tenta treinar em casa sem equipamento.
+            </p>
+          </article>
+        </div>
+
+        <div class="bridge-banner reveal">
+          <p>
+            <strong>A boa notícia:</strong> você não precisa decorar nomes complicados nem depender de improviso. Basta abrir o guia, olhar a ilustração e executar com confiança.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARROSSÉIS MARQUEE (3 linhas, 8 imagens por bloco, 2 blocos irmãos) -->
+    <section class="marquee-band" aria-label="Galeria de treinos">
+      <!-- Linha 1: Academia, Halteres e Barra -->
+      <div class="marquee-wrapper marquee-wrapper--1">
+        <div class="marquee-content">
+          <img src="assets/gym-1.jpg" alt="Desenvolvimento com halteres na academia" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-2.jpg" alt="Puxada na polia na academia" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-3.jpg" alt="Agachamento com barra" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-4.jpg" alt="Rosca direta com halteres" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-1.jpg" alt="Treino de ombros com halteres" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-3.jpg" alt="Execução de agachamento com barra" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-2.jpg" alt="Treino de costas na polia" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-4.jpg" alt="Treino de bíceps com halteres" width="240" height="240" loading="lazy" decoding="async" />
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <img src="assets/gym-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/gym-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <!-- Linha 2: Treino em Casa e Colchonete (direção contrária) -->
+      <div class="marquee-wrapper marquee-wrapper--2">
+        <div class="marquee-content">
+          <img src="assets/home-1.jpg" alt="Flexões no colchonete em casa" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-2.jpg" alt="Afundo sem equipamento em casa" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-3.jpg" alt="Prancha abdominal em casa" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-4.jpg" alt="Elevação pélvica no colchonete" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-2.jpg" alt="Treino de pernas em casa" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-4.jpg" alt="Treino de glúteos no tapete" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-1.jpg" alt="Treino superior sem equipamento" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-3.jpg" alt="Fortalecimento do core em casa" width="240" height="240" loading="lazy" decoding="async" />
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <img src="assets/home-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/home-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <!-- Linha 3: Alongamento, Mobilidade e Fichas Visuais -->
+      <div class="marquee-wrapper marquee-wrapper--3">
+        <div class="marquee-content">
+          <img src="assets/mob-1.jpg" alt="Alongamento de posteriores" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-2.jpg" alt="Mobilidade de coluna no colchonete" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-3.jpg" alt="Ficha visual de treino ao lado do celular" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-4.jpg" alt="Alongamento de quadríceps em pé" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-3.jpg" alt="Guia ilustrado de exercícios" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-1.jpg" alt="Sessão de alongamento no tapete" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-4.jpg" alt="Mobilidade e flexibilidade" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-2.jpg" alt="Exercício de mobilidade articular" width="240" height="240" loading="lazy" decoding="async" />
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <img src="assets/mob-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <img src="assets/mob-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- O QUE VOCÊ VAI RECEBER -->
+    <section class="section" id="receber" aria-labelledby="receber-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-tag">O QUE VOCÊ VAI RECEBER</span>
+          <h2 id="receber-title" class="section-title">
+            Tudo o que você precisa para treinar com clareza em um só lugar
+          </h2>
+          <p class="section-subtitle">
+            Um sistema visual completo, organizado para você saber exatamente o que fazer do aquecimento até a última série.
+          </p>
+        </div>
+
+        <div class="showcase-card reveal">
+          <div class="showcase-card__media">
+            <img
+              src="assets/sistema-visual-claro.jpg"
+              alt="Demonstração do Guia Visual de Treinos 2.0 no tablet e celular"
+              width="720"
+              height="405"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="showcase-card__body">
+            <span class="badge-pill">DESTAQUE DO MÉTODO</span>
+            <h3>Sistema Olha-e-Executa</h3>
+            <p>
+              Ilustrações diretas e fáceis de entender. Você não lê textão e não adivinha nada: abre a tela, olha a figura e executa.
+            </p>
+            <div class="objective-chips" aria-label="Objetivos incluídos">
+              <span>Perda de gordura</span>
+              <span>Hipertrofia</span>
+              <span>Força</span>
+              <span>Definição</span>
+              <span>Mobilidade</span>
+              <span>Cardio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card feature-card--featured reveal">
+            <div class="feature-card__num">01</div>
+            <h3>Guia Visual de Treinos 2.0 <span class="tag-inline">Principal</span></h3>
+            <p>
+              Centenas de exercícios e treinos prontos separados por nível, circuito, membro e objetivo (perda de gordura, hipertrofia, força, definição, mobilidade e cardio).
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__num">02</div>
+            <h3>Sistema Olha-e-Executa</h3>
+            <p>
+              Ilustrações diretas e fáceis de entender. Você não lê textão e não adivinha nada: abre a tela, olha a figura e executa.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__num">03</div>
+            <h3>Matriz de Substituição Imediata</h3>
+            <p>
+              Uma biblioteca de exercícios e alternativas práticas para trocar qualquer movimento caso falte equipamento ou a máquina esteja ocupada.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__num">04</div>
+            <h3>Roteiros de Progresso (Do Zero ao Avançado)</h3>
+            <p>
+              Um passo a passo estruturado para você saber como começar e como evoluir sem travar.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__num">05</div>
+            <h3>Treinos Expressos para Dias Corridos</h3>
+            <p>
+              Sessões curtas para manter a constância mesmo quando o tempo é curto.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-card__num">06</div>
+            <h3>Formato Duplo (Celular ou Impressão)</h3>
+            <p>
+              Acesso imediato no celular para levar com você ou arquivos prontos para imprimir.
+            </p>
+          </article>
+
+          <article class="feature-card feature-card--wide reveal">
+            <div class="feature-card__num">07</div>
+            <div>
+              <h3>Kit Acelerador de Resultados <span class="tag-inline tag-inline--accent">Bônus Inclusos no Plano Completo</span></h3>
+              <p>
+                Guia de Alimentação Prática, Guia de Suplementação Sem Mistério, Planner de Evolução e Checklist de Treino.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section class="section section--surface" id="para-quem" aria-labelledby="para-quem-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-tag">PARA QUEM É</span>
+          <h2 id="para-quem-title" class="section-title">
+            Feito para quem quer resultado real — sem complicação
+          </h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <div class="audience-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.6L5.8 21L7 14L2 9.3L9 8.5L12 2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Iniciantes</h3>
+            <p>Quem não sabe por onde começar e quer segurança total na execução dos exercícios.</p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21C12 21 4 15.6 4 9.5A4.5 4.5 0 0 1 12 6.7A4.5 4.5 0 0 1 20 9.5C20 15.6 12 21 12 21Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Pessoas +40</h3>
+            <p>Quem quer treinar com confiança, cuidando da mobilidade, força e saúde sem passar constrangimento na academia.</p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 7V12L15 14M21 12A9 9 0 1 1 3 12A9 9 0 0 1 21 12Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Pessoas Ocupadas</h3>
+            <p>Quem precisa de treinos curtos, diretos e fáceis de encaixar na rotina.</p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M3 10.5L12 3L21 10.5V20A1 1 0 0 1 20 21H4A1 1 0 0 1 3 20V10.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Quem treina em casa ou na academia</h3>
+            <p>Quem quer liberdade para alternar entre os dois ambientes sem perder o plano.</p>
+          </article>
+
+          <article class="audience-card audience-card--span reveal">
+            <div class="audience-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.9" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <h3>Quem busca resultado específico</h3>
+              <p>Emagrecimento, definição, hipertrofia, força ou condicionamento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROVAS SOCIAIS -->
+    <section class="section" id="depoimentos" aria-labelledby="provas-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <h2 id="provas-title" class="section-title">
+            Quem usa o guia para de travar e mantém a constância
+          </h2>
+          <p class="section-subtitle">
+            Resultados reais: veja como alunos estão saindo do zero e mantendo a constância sem precisar de personal.
+          </p>
+        </div>
+
+        <blockquote class="featured-quote reveal">
+          <div class="stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
+          <p>
+            “Finalmente parei de ficar perdida no celular durante o treino. Só abro a figura e faço.”
+          </p>
+          <footer>
+            <span class="avatar-badge" aria-hidden="true">CM</span>
+            <div>
+              <strong>Aluna do Guia Visual 2.0</strong>
+              <span>Depoimento direto • Treino na academia</span>
+            </div>
+          </footer>
+        </blockquote>
+
+        <div class="proof-grid">
+          <article class="proof-card reveal">
+            <div class="proof-card__top">
+              <span class="proof-pill">Resultados reais</span>
+              <span class="stars-sm" aria-hidden="true">★★★★★</span>
+            </div>
+            <h3>Saindo do zero com constância</h3>
+            <p>
+              Veja como alunos estão saindo do zero e mantendo a constância sem precisar de personal — seguindo roteiros claros de progressão semana após semana.
+            </p>
+          </article>
+
+          <article class="proof-card reveal">
+            <div class="proof-card__top">
+              <span class="proof-pill">Depoimentos diretos</span>
+              <span class="stars-sm" aria-hidden="true">★★★★★</span>
+            </div>
+            <h3>Zero perda de tempo no celular</h3>
+            <p>
+              “Finalmente parei de ficar perdida no celular durante o treino. Só abro a figura e faço.” — clareza instantânea antes de cada série.
+            </p>
+          </article>
+
+          <article class="proof-card reveal">
+            <div class="proof-card__top">
+              <span class="proof-pill">Casa &amp; Academia</span>
+              <span class="stars-sm" aria-hidden="true">★★★★★</span>
+            </div>
+            <h3>Vencendo a vergonha e a falta de tempo</h3>
+            <p>
+              Feedbacks de quem treina em casa e na academia: prints e relatos reais de pessoas que venceram a vergonha e a falta de tempo logo na primeira semana.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BÔNUS SECTION -->
+    <section class="section section--surface" id="bonus" aria-labelledby="bonus-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-tag">BÔNUS EXCLUSIVOS DO PLANO COMPLETO</span>
+          <h2 id="bonus-title" class="section-title">
+            4 materiais extras para acelerar seus resultados
+          </h2>
+          <p class="section-subtitle">
+            Além do Guia Visual de Treinos 2.0, no Plano Completo você leva gratuitamente todo o Kit Acelerador de Resultados.
+          </p>
+        </div>
+
+        <div class="bonus-grid">
+          <article class="bonus-card reveal">
+            <img
+              src="assets/bonus-1-alimentacao.jpg"
+              alt="Capa do Bônus 1 — Guia Prático de Alimentação"
+              class="bonus-card__img"
+              width="240"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="bonus-card__header">
+              <span class="bonus-badge">BÔNUS 1</span>
+              <span class="bonus-price-tag">De <s class="price-old">R$ 29,90</s> por <strong>R$ 0,00</strong></span>
+            </div>
+            <h3>Guia Prático de Alimentação</h3>
+            <p class="bonus-benefit">
+              Alinhar o que você come com o seu objetivo (perda de gordura, definição ou ganho de massa).
+            </p>
+          </article>
+
+          <article class="bonus-card reveal">
+            <img
+              src="assets/bonus-2-suplementacao.jpg"
+              alt="Capa do Bônus 2 — Guia de Suplementação Descomplicada"
+              class="bonus-card__img"
+              width="240"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="bonus-card__header">
+              <span class="bonus-badge">BÔNUS 2</span>
+              <span class="bonus-price-tag">De <s class="price-old">R$ 24,90</s> por <strong>R$ 0,00</strong></span>
+            </div>
+            <h3>Guia de Suplementação Descomplicada</h3>
+            <p class="bonus-benefit">
+              Saber exatamente o que realmente funciona e evitar gastar dinheiro com o que você não precisa.
+            </p>
+          </article>
+
+          <article class="bonus-card reveal">
+            <img
+              src="assets/bonus-3-planner.jpg"
+              alt="Capa do Bônus 3 — Planner de Evolução Semanal"
+              class="bonus-card__img"
+              width="240"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="bonus-card__header">
+              <span class="bonus-badge">BÔNUS 3</span>
+              <span class="bonus-price-tag">De <s class="price-old">R$ 19,90</s> por <strong>R$ 0,00</strong></span>
+            </div>
+            <h3>Planner de Evolução Semanal</h3>
+            <p class="bonus-benefit">
+              Visualizar seus treinos concluídos e manter o ritmo semana após semana.
+            </p>
+          </article>
+
+          <article class="bonus-card reveal">
+            <img
+              src="assets/bonus-4-checklist.jpg"
+              alt="Capa do Bônus 4 — Checklist de Execução & Substituição"
+              class="bonus-card__img"
+              width="240"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="bonus-card__header">
+              <span class="bonus-badge">BÔNUS 4</span>
+              <span class="bonus-price-tag">De <s class="price-old">R$ 17,90</s> por <strong>R$ 0,00</strong></span>
+            </div>
+            <h3>Checklist de Execução &amp; Substituição</h3>
+            <p class="bonus-benefit">
+              Garantir que você não esqueceu nada antes e durante o treino, mesmo nos dias mais puxados.
+            </p>
+          </article>
+        </div>
+
+        <!-- Matemática dos Bônus (movida para o Módulo de Bônus) -->
+        <div class="bonus-math-box reveal">
+          <p>
+            <strong>Valor total dos 4 bônus comprados separadamente: R$ 92,60 — Levando o Plano Completo SOMENTE HOJE, você leva todos os 4 de GRAÇA (R$ 0,00).</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANOS / PRICING SECTION -->
+    <section class="section section--pricing" id="planos" aria-labelledby="planos-title">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-tag">ESCOLHA O SEU PLANO</span>
+          <h2 id="planos-title" class="section-title">
+            Comece hoje mesmo com pagamento único
+          </h2>
+          <p class="section-subtitle">
+            Sem mensalidade, sem pegadinhas. Acesso imediato logo após a confirmação do pagamento.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- PLANO BÁSICO (discreto e simples) -->
+          <article class="pricing-card pricing-card--basic reveal">
+            <div class="pricing-card__head">
+              <span class="plan-label">PLANO PRINCIPAL</span>
+              <h3>Essencial</h3>
+              <p class="plan-desc">Apenas o guia base, sem os 4 bônus e sem a matriz de substituição.</p>
+            </div>
+
+            <div class="pricing-card__price">
+              <span class="price-currency">R$</span>
+              <span class="price-value">14,90</span>
+              <span class="price-note">pagamento único</span>
+            </div>
+
+            <ul class="plan-list plan-list--muted">
+              <li>
+                <span class="check check--muted" aria-hidden="true">✓</span>
+                <span>Guia Visual de Treinos 2.0 (Casa e Academia)</span>
+              </li>
+              <li>
+                <span class="check check--muted" aria-hidden="true">✓</span>
+                <span>Separação por nível, membro, circuito e objetivo</span>
+              </li>
+              <li>
+                <span class="check check--muted" aria-hidden="true">✓</span>
+                <span>Acesso imediato no celular ou para imprimir</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn--muted btn--full"
+              id="btn-plano-basico"
+            >
+              QUERO O PLANO ESSENCIAL
+            </button>
+          </article>
+
+          <!-- PLANO COMPLETO (dominante e atraente) -->
+          <article class="pricing-card pricing-card--featured reveal">
+            <div class="popular-ribbon">MAIS ESCOLHIDO — MELHOR CUSTO-BENEFÍCIO</div>
+
+            <div class="pricing-card__head">
+              <span class="plan-label plan-label--accent">PLANO PREMIUM</span>
+              <h3>Completo</h3>
+              <p class="plan-desc">O pacote definitivo com substituições, treinos expressos, todos os 4 bônus e acesso vitalício.</p>
+            </div>
+
+            <div class="pricing-card__price">
+              <span class="price-currency">R$</span>
+              <span class="price-value">27,90</span>
+              <span class="price-note">pagamento único</span>
+            </div>
+            <div class="price-diff">Apenas R$ 13,00 a mais que o Essencial</div>
+
+            <ul class="plan-list">
+              <li class="plan-list__highlight">
+                <span class="check" aria-hidden="true">✓</span>
+                <span><strong>Tudo do Plano Principal +</strong></span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>Biblioteca de Exercícios &amp; Matriz de Substituição Imediata</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>Treinos Expressos para Dias Corridos</span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>
+                  <strong>Bônus 1:</strong> Guia Prático de Alimentação —
+                  <s class="price-old">R$ 29,90</s> <span class="bonus-zero">(Hoje: R$ 0,00)</span>
+                </span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>
+                  <strong>Bônus 2:</strong> Guia de Suplementação Descomplicada —
+                  <s class="price-old">R$ 24,90</s> <span class="bonus-zero">(Hoje: R$ 0,00)</span>
+                </span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>
+                  <strong>Bônus 3:</strong> Planner de Evolução Semanal —
+                  <s class="price-old">R$ 19,90</s> <span class="bonus-zero">(Hoje: R$ 0,00)</span>
+                </span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span>
+                  <strong>Bônus 4:</strong> Checklist de Execução &amp; Substituição —
+                  <s class="price-old">R$ 17,90</s> <span class="bonus-zero">(Hoje: R$ 0,00)</span>
+                </span>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <span><strong>Acesso Vitalício e Atualizações</strong></span>
+              </li>
+            </ul>
+
+            <a
+              href="#checkout-premium"
+              class="btn btn--primary btn--lg btn--full btn--pulse"
+              data-checkout="premium"
+            >
+              QUERO O PLANO COMPLETO COM TODOS OS BÔNUS
+            </a>
+
+            <p class="checkout-micro">
+              ✓ Compra 100% segura • ✓ Acesso liberado na hora por e-mail
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GARANTIA SECTION (minimalista, elegante, sem caixa/quadrado) -->
+    <section class="section section--guarantee" id="garantia" aria-labelledby="garantia-title">
+      <div class="container">
+        <div class="guarantee-clean reveal">
+          <div class="guarantee-emblem" aria-hidden="true">
+            <svg width="78" height="86" viewBox="0 0 78 86" fill="none">
+              <defs>
+                <linearGradient id="shieldStroke" x1="8" y1="6" x2="70" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#EAB308" />
+                  <stop offset="0.55" stop-color="#22C55E" />
+                  <stop offset="1" stop-color="#10B981" />
+                </linearGradient>
+                <linearGradient id="shieldFill" x1="39" y1="6" x2="39" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22C55E" stop-opacity="0.16" />
+                  <stop offset="1" stop-color="#EAB308" stop-opacity="0.04" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M39 4L71 17V41C71 61.5 57.5 76.2 39 82C20.5 76.2 7 61.5 7 41V17L39 4Z"
+                fill="url(#shieldFill)"
+                stroke="url(#shieldStroke)"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M39 11.5L64 21.8V41C64 57.5 53.2 69.5 39 74.5C24.8 69.5 14 57.5 14 41V21.8L39 11.5Z"
+                stroke="#22C55E"
+                stroke-opacity="0.35"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <text
+                x="39"
+                y="49"
+                text-anchor="middle"
+                fill="#F5F7FA"
+                font-family="Outfit, sans-serif"
+                font-size="30"
+                font-weight="900"
+              >7</text>
+              <text
+                x="39"
+                y="62"
+                text-anchor="middle"
+                fill="#22C55E"
+                font-family="Outfit, sans-serif"
+                font-size="8.5"
+                font-weight="800"
+                letter-spacing="1.4"
+              >DIAS</text>
+            </svg>
+          </div>
+          <h2 id="garantia-title" class="guarantee-clean__title">7 Dias de Garantia Incondicional</h2>
+          <p class="guarantee-clean__text">
+            Você tem 7 dias de garantia incondicional. Acesse o guia, teste no celular ou imprima, e veja como fica mais fácil treinar. Se por qualquer motivo achar que não é para você, basta pedir o reembolso dentro do prazo e devolvemos 100% do seu dinheiro, sem perguntas e sem burocracia.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION (Acordeão exclusivo) -->
+    <section class="section section--surface" id="faq" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center reveal">
+          <span class="section-tag">PERGUNTAS FREQUENTES</span>
+          <h2 id="faq-title" class="section-title">Tire suas dúvidas antes de começar</h2>
+        </div>
+
+        <div class="faq-list" id="faq-accordion">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-1">
+              <span>Nunca treinei na vida. Esse guia serve para mim?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel is-open" id="faq-1">
+              <p>
+                Sim. Ele foi feito justamente com ilustrações claras e progressão do nível iniciante para que você nunca fique perdido.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+              <span>Tenho mais de 40 anos e tenho vergonha de errar na academia. Vai me ajudar?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-2">
+              <p>
+                Com certeza. Você pode consultar cada movimento no celular antes de fazer, com segurança e sem precisar ficar pedindo ajuda o tempo todo.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+              <span>Consigo fazer os treinos em casa sem equipamentos?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-3">
+              <p>
+                Sim. Além dos treinos prontos para academia, há rotinas para fazer em casa e uma lista completa de substituições para quando você não tiver algum aparelho.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+              <span>Como eu recebo o material?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-4">
+              <p>
+                O acesso é 100% digital e imediato após a confirmação do pagamento. Você pode abrir direto no celular ou imprimir se preferir.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
+              <span>Tem treino para emagrecer e para ganhar massa?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-5">
+              <p>
+                Sim. Os treinos são divididos por objetivo: perda de gordura, hipertrofia, força, definição, mobilidade e cardio.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6">
+              <span>Meu dia é muito corrido. Vou conseguir seguir?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-6">
+              <p>
+                Sim. O guia inclui treinos curtos (circuitos expressos) pensados exatamente para os dias em que você tem pouco tempo.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-7">
+              <span>Preciso pagar mensalidade?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-7">
+              <p>
+                Não. É pagamento único, sem nenhuma cobrança mensal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL (solto, limpo e centralizado sobre o fundo da página) -->
+    <section class="section section--final-cta" aria-labelledby="cta-final-title">
+      <div class="container">
+        <div class="final-cta-clean reveal">
+          <span class="section-tag section-tag--urgency">ÚLTIMA CHAMADA • VALOR PROMOCIONAL</span>
+          <h2 id="cta-final-title">
+            Tenha todos os seus treinos prontos na palma da mão
+          </h2>
+          <p>
+            Pare de perder tempo juntando peças e adiando o seu resultado por falta de clareza. Garanta agora o seu Guia Visual de Treinos 2.0 pelo valor promocional de hoje e tenha todos os treinos prontos na palma da mão.
+          </p>
+          <a href="#planos" class="btn btn--primary btn--lg btn--pulse">
+            <span>QUERO ACESSAR MEU GUIA AGORA COM DESCONTO</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <strong>Guia Visual de Treinos 2.0</strong>
+        <span>© <span id="current-year"></span> Todos os direitos reservados.</span>
+      </div>
+      <p class="footer__disclaimer">
+        Este produto é um guia educativo digital. Os resultados podem variar de pessoa para pessoa conforme dedicação, rotina e acompanhamento profissional.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA -->
+  <div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true">
+    <div class="mobile-sticky-cta__info">
+      <span class="mobile-sticky-cta__label">De <s>R$ 97,00</s> por</span>
+      <strong>R$ 14,90 <span class="mobile-sticky-cta__off">85% OFF</span></strong>
+    </div>
+    <a href="#planos" class="btn btn--primary btn--sm">Quero meu acesso</a>
+  </div>
+
+  <!-- POPUP DE UPSELL / DOWNGRADE (abre APENAS ao clicar no botão do Plano Básico) -->
+  <div class="modal-backdrop" id="upsell-modal" role="dialog" aria-modal="true" aria-labelledby="upsell-title" hidden>
+    <div class="modal-card modal-card--upsell">
+      <button type="button" class="modal-close" id="upsell-close" aria-label="Fechar janela">×</button>
+      <span class="upsell-badge">OFERTA EXCLUSIVA DE ÚLTIMA HORA</span>
+      <h3 id="upsell-title">Espere! Antes de levar o Essencial...</h3>
+      <p class="upsell-copy">
+        Por apenas <strong>R$ 7,10 a mais</strong>, você desbloqueia o <strong>Plano Completo</strong> com todos os 4 bônus, Matriz de Substituição, Treinos Expressos e Acesso Vitalício — de <s class="price-old">R$ 27,90</s> por apenas <strong class="upsell-price">R$ 22,00</strong>.
+      </p>
+      <a
+        href="#checkout-premium-desconto"
+        class="btn btn--primary btn--lg btn--full"
+        data-checkout="premiumDesconto"
+      >
+        SIM! QUERO O COMPLETO POR R$ 22,00
+      </a>
+      <a
+        href="#checkout-essencial"
+        class="upsell-decline"
+        data-checkout="essencial"
+      >
+        Não obrigado, quero continuar apenas com o Essencial por R$ 14,90
+      </a>
+    </div>
+  </div>
+
+  <!-- Aviso de Prévia (exibido apenas se o link real de checkout ainda não foi configurado em script.js) -->
+  <div class="toast-notice" id="checkout-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+

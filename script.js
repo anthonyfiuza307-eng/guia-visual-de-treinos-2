@@ -1,13 +1,52 @@
-﻿/**
+/**
  * Guia Visual de Treinos 2.0 — Scripts otimizados (Low Ticket / Mobile-First)
  *
  * Configure abaixo os links reais do seu checkout (Kiwify, Hotmart, Eduzz, Stripe, etc.).
  */
 const CHECKOUT_URLS = {
-  essencial: "",        // Plano Essencial — R$ 14,90
-  premium: "",          // Plano Completo — R$ 27,90
-  premiumDesconto: ""   // Plano Completo no Popup de Upsell — R$ 22,00
+  essencial: "https://pay.cakto.com.br/59fpda9?utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}",
+  premium: "https://pay.cakto.com.br/tjufypn?utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}",
+  premiumDesconto: "https://pay.cakto.com.br/3446rhk?utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}"
 };
+
+/**
+ * Repassa os parâmetros reais da URL atual (window.location.search) para os links da Cakto.
+ * Quando já existem UTMs reais vindas do anúncio, substitui e remove chaves literais {{...}}.
+ */
+function buildCheckoutUrl(baseUrl) {
+  if (!baseUrl) return "";
+  try {
+    const target = new URL(baseUrl);
+    const incoming = new URLSearchParams(window.location.search);
+
+    if (!incoming.toString()) {
+      return target.toString();
+    }
+
+    let hasRealUtm = false;
+    incoming.forEach((value, key) => {
+      if (value && !/\{\{.*\}\}/.test(value)) {
+        target.searchParams.set(key, value);
+        if (key.toLowerCase().startsWith("utm_")) {
+          hasRealUtm = true;
+        }
+      }
+    });
+
+    if (hasRealUtm) {
+      Array.from(target.searchParams.keys()).forEach((key) => {
+        const val = target.searchParams.get(key) || "";
+        if (/\{\{.*\}\}/.test(val)) {
+          target.searchParams.delete(key);
+        }
+      });
+    }
+
+    return target.toString();
+  } catch {
+    return baseUrl;
+  }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Ano dinâmico no rodapé
@@ -168,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const checkoutLabels = {
     essencial: "Checkout do Plano Essencial (R$ 14,90)",
     premium: "Checkout do Plano Completo (R$ 27,90)",
-    premiumDesconto: "Checkout do Plano Completo com Desconto (R$ 22,00)"
+    premiumDesconto: "Checkout do Plano Completo com Desconto (R$ 20,90)"
   };
 
   const showToast = (msg) => {
@@ -182,13 +221,19 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   document.querySelectorAll("[data-checkout]").forEach((link) => {
+    const key = link.getAttribute("data-checkout");
+    const baseUrl = CHECKOUT_URLS[key];
+
+    if (baseUrl) {
+      link.setAttribute("href", buildCheckoutUrl(baseUrl));
+    }
+
     link.addEventListener("click", (event) => {
-      const key = link.getAttribute("data-checkout");
       const url = CHECKOUT_URLS[key];
 
       if (url) {
-        link.setAttribute("href", url);
-        return; // Redireciona normalmente para o checkout real
+        link.setAttribute("href", buildCheckoutUrl(url));
+        return; // Redireciona normalmente para o checkout real da Cakto
       }
 
       event.preventDefault();

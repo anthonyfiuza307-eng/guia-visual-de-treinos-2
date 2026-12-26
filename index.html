@@ -13,11 +13,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Meta Pixel · Nexofy -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1318154103838969');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1318154103838969&ev=PageView&noscript=1"/></noscript>
+  <script src="https://appnexofy.com.br/nexofy.js"
+          data-public-key="26043f05-82ed-46e3-8de1-cee581885bce"
+          data-auto-page-view="true"></script>
 </head>
 <body>
   <!-- Barra Fixa de Escassez (Horário de Brasília) -->
@@ -649,7 +666,7 @@
             </ul>
 
             <a
-              href="#checkout-premium"
+              href="https://pay.cakto.com.br/tjufypn?utm_source=FB&amp;utm_campaign={{campaign.name}}|{{campaign.id}}&amp;utm_medium={{adset.name}}|{{adset.id}}&amp;utm_content={{ad.name}}|{{ad.id}}&amp;utm_term={{placement}}"
               class="btn btn--primary btn--lg btn--full btn--pulse"
               data-checkout="premium"
             >
@@ -868,25 +885,28 @@
   <div class="modal-backdrop" id="upsell-modal" role="dialog" aria-modal="true" aria-labelledby="upsell-title" hidden>
     <div class="modal-card modal-card--upsell">
       <button type="button" class="modal-close" id="upsell-close" aria-label="Fechar janela">×</button>
-      <span class="upsell-badge">OFERTA EXCLUSIVA DE ÚLTIMA HORA</span>
-      <h3 id="upsell-title">Espere! Antes de levar o Essencial...</h3>
+      <span class="upsell-eyebrow">ESPERA</span>
+      <h3 id="upsell-title">Por apenas R$ 6,00 a mais você leva o Plano Completo</h3>
       <p class="upsell-copy">
-        Por apenas <strong>R$ 7,10 a mais</strong>, você desbloqueia o <strong>Plano Completo</strong> com todos os 4 bônus, Matriz de Substituição, Treinos Expressos e Acesso Vitalício — de <s class="price-old">R$ 27,90</s> por apenas <strong class="upsell-price">R$ 22,00</strong>.
+        O Plano Essencial te dá só uma parte do material. Por uma condição especial, você desbloqueia a Matriz de Substituição, os Treinos Expressos, todos os 4 bônus e acesso vitalício.
       </p>
-      <a
-        href="#checkout-premium-desconto"
-        class="btn btn--primary btn--lg btn--full"
-        data-checkout="premiumDesconto"
-      >
-        SIM! QUERO O COMPLETO POR R$ 22,00
-      </a>
-      <a
-        href="#checkout-essencial"
-        class="upsell-decline"
-        data-checkout="essencial"
-      >
-        Não obrigado, quero continuar apenas com o Essencial por R$ 14,90
-      </a>
+      <div class="upsell-math-strip">R$ 14,90 + 6,00 = R$ 20,90 :)</div>
+      <div class="upsell-actions">
+        <a
+          href="https://pay.cakto.com.br/3446rhk?utm_source=FB&amp;utm_campaign={{campaign.name}}|{{campaign.id}}&amp;utm_medium={{adset.name}}|{{adset.id}}&amp;utm_content={{ad.name}}|{{ad.id}}&amp;utm_term={{placement}}"
+          class="upsell-btn upsell-btn--primary"
+          data-checkout="premiumDesconto"
+        >
+          Sim, quero o Plano Completo por R$ 20,90
+        </a>
+        <a
+          href="https://pay.cakto.com.br/59fpda9?utm_source=FB&amp;utm_campaign={{campaign.name}}|{{campaign.id}}&amp;utm_medium={{adset.name}}|{{adset.id}}&amp;utm_content={{ad.name}}|{{ad.id}}&amp;utm_term={{placement}}"
+          class="upsell-btn upsell-btn--secondary"
+          data-checkout="essencial"
+        >
+          Não, continuar só com o básico
+        </a>
+      </div>
     </div>
   </div>
 

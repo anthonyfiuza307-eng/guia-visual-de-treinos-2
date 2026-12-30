@@ -36,7 +36,55 @@
           data-public-key="26043f05-82ed-46e3-8de1-cee581885bce"
           data-auto-page-view="true"></script>
 </head>
-<body>
+<body class="door-game-open">
+  <!-- PRÉ-LANDING: MINI-JOGO DAS 3 PORTAS -->
+  <div class="door-overlay" id="door-game-overlay" role="dialog" aria-modal="true" aria-labelledby="door-game-title">
+    <div class="door-overlay__inner">
+      <div class="door-badge">🎁 MINI-JOGO DE BOAS-VINDAS</div>
+
+      <h2 id="door-game-title" class="door-title">
+        Escolha uma porta da sorte e desbloqueie seu cupom exclusivo de hoje!
+      </h2>
+
+      <p class="door-subtitle">
+        Toque em uma das portas abaixo para revelar seu desconto especial antes de acessar o guia.
+      </p>
+
+      <div class="doors-grid" id="doors-grid">
+        <button type="button" class="door-card door-card--1" data-door="1" aria-label="Escolher Porta 1">
+          <span class="door-card__icon" aria-hidden="true"></span>
+          <span class="door-card__label">PORTA 1</span>
+          <span class="door-card__reward" aria-live="polite"></span>
+        </button>
+
+        <button type="button" class="door-card door-card--2" data-door="2" aria-label="Escolher Porta 2">
+          <span class="door-card__icon" aria-hidden="true"></span>
+          <span class="door-card__label">PORTA 2</span>
+          <span class="door-card__reward" aria-live="polite"></span>
+        </button>
+
+        <button type="button" class="door-card door-card--3" data-door="3" aria-label="Escolher Porta 3">
+          <span class="door-card__icon" aria-hidden="true"></span>
+          <span class="door-card__label">PORTA 3</span>
+          <span class="door-card__reward" aria-live="polite"></span>
+        </button>
+      </div>
+
+      <div class="door-result" id="door-result" hidden>
+        <div class="door-result__pill">🎉 PARABÉNS! VOCÊ LIBEROU 70% DE DESCONTO!</div>
+        <p class="door-result__highlight">70% de desconto liberado</p>
+        <div class="door-result__price">
+          <s class="door-price-old">De R$ 97,00</s>
+          <strong class="door-price-new">R$ 27,90</strong>
+          <span class="door-price-note">no Plano Completo — pagamento único</span>
+        </div>
+        <button type="button" class="door-result__cta" id="door-enter-btn">
+          Aplicar meu desconto de 70% e ver o Guia
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Barra Fixa de Escassez (Horário de Brasília) -->
   <div class="urgency-bar" id="topo" role="region" aria-label="Contagem regressiva da oferta">
     <div class="container urgency-bar__inner">

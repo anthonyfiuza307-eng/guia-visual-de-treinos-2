@@ -243,6 +243,58 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
   });
+
+  // 8. Mini-jogo das 3 Portas (Pré-landing interativa)
+  const doorOverlay = document.getElementById("door-game-overlay");
+  const doorsGrid = document.getElementById("doors-grid");
+  const doorCards = Array.from(document.querySelectorAll("#doors-grid .door-card"));
+  const doorResult = document.getElementById("door-result");
+  const doorEnterBtn = document.getElementById("door-enter-btn");
+
+  if (doorOverlay && doorsGrid && doorCards.length === 3) {
+    let doorChosen = false;
+
+    doorCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (doorChosen) return;
+        doorChosen = true;
+
+        doorsGrid.classList.add("is-locked");
+
+        const losingDiscounts = ["49% OFF", "67% OFF"];
+        let loseIndex = 0;
+
+        doorCards.forEach((other) => {
+          const rewardEl = other.querySelector(".door-card__reward");
+          other.disabled = true;
+
+          if (other === card) {
+            other.classList.add("is-winner");
+            if (rewardEl) rewardEl.textContent = "70% OFF";
+          } else {
+            other.classList.add("is-loser");
+            if (rewardEl) rewardEl.textContent = losingDiscounts[loseIndex++] || "49% OFF";
+          }
+        });
+
+        if (doorResult) {
+          doorResult.hidden = false;
+        }
+      });
+    });
+
+    if (doorEnterBtn) {
+      doorEnterBtn.addEventListener("click", () => {
+        doorOverlay.classList.add("is-closing");
+        document.body.classList.remove("door-game-open");
+        window.scrollTo(0, 0);
+
+        setTimeout(() => {
+          doorOverlay.classList.add("is-hidden");
+        }, 420);
+      });
+    }
+  }
 });
 
 

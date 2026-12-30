@@ -1587,43 +1587,58 @@ p {
   animation: marqueeLeft 24s linear infinite;
 }
 
-/* Carrossel Antes x Depois (compacto e rápido) */
+/* Carrossel Antes x Depois (com título e fotos em destaque) */
 .before-after-band {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 16px 0;
+  padding: 32px 0 28px;
   overflow: hidden;
   background: #ffffff;
   border-top: 1px solid var(--card-border);
   border-bottom: 1px solid var(--card-border);
 }
 
+.before-after-header {
+  text-align: center;
+  margin: 0 auto 20px;
+}
+
+.before-after-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.before-after-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
 .marquee-wrapper--before-after {
   width: 100%;
   overflow: hidden;
   display: flex;
-  gap: 12px;
+  gap: 16px;
 }
 
 .marquee-wrapper--before-after .marquee-content {
-  gap: 12px;
-  animation: marqueeLeft12 14s linear infinite;
+  gap: 16px;
+  animation: marqueeLeft 14s linear infinite;
 }
 
 .marquee-wrapper--before-after .marquee-content img {
-  height: 220px;
+  height: 320px;
   width: auto;
   max-width: none;
   object-fit: cover;
   flex-shrink: 0;
-  border-radius: 12px;
+  border-radius: 14px;
   margin: 0;
-}
-
-@keyframes marqueeLeft12 {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% - 12px)); }
 }
 
 /* Carrossel de Prints de Depoimentos */
@@ -1680,13 +1695,13 @@ html, body {
   .container, .container--narrow { width: calc(100% - 40px); }
 
   .marquee-wrapper--before-after .marquee-content {
-    animation: marqueeLeft12 10s linear infinite;
+    animation: marqueeLeft 10s linear infinite;
   }
 
   .marquee-wrapper--before-after .marquee-content img {
-    height: 165px;
+    height: 240px;
     width: auto;
-    border-radius: 10px;
+    border-radius: 12px;
   }
 
   .marquee-wrapper--testimonials .marquee-content {

@@ -301,13 +301,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 9. Rolagem suave direta para #planos (evita hash/reload que possa interferir)
-  document.querySelectorAll('a[href="#planos"]').forEach((anchor) => {
-    anchor.addEventListener("click", (event) => {
-      const planosSection = document.getElementById("planos");
-      if (!planosSection) return;
-      event.preventDefault();
-      planosSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  // 9. Rolagem suave direta para #planos (botões sem href para nunca recarregar ou alterar hash)
+  document.querySelectorAll("[data-scroll-planos]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const planos = document.getElementById("planos");
+      if (planos) {
+        planos.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   });
 });

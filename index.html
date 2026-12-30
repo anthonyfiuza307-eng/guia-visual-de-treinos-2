@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 
   <!-- Meta Pixel · Nexofy -->
   <script>
@@ -114,13 +114,13 @@
         </p>
 
         <div class="hero__cta-wrap">
-          <a href="#planos" class="btn btn--primary btn--lg btn--pulse">
+          <button type="button" class="btn btn--primary btn--lg btn--pulse" data-scroll-planos>
             <span>QUERO MEU ACESSO IMEDIATO AGORA</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
-          </a>
+          </button>
 
           <!-- Bloco compacto de Preço e Prova de Valor -->
           <div class="hero-offer-proof" aria-label="Resumo da oferta">
@@ -937,13 +937,13 @@
             Pare de perder tempo juntando peças e adiando o seu resultado por falta de clareza. Garanta agora o seu Guia
             Visual de Treinos 2.0 pelo valor promocional de hoje e tenha todos os treinos prontos na palma da mão.
           </p>
-          <a href="#planos" class="btn btn--primary btn--lg btn--pulse">
+          <button type="button" class="btn btn--primary btn--lg btn--pulse" data-scroll-planos>
             <span>QUERO ACESSAR MEU GUIA AGORA COM DESCONTO</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
-          </a>
+          </button>
         </div>
       </div>
     </section>
@@ -969,7 +969,7 @@
       <span class="mobile-sticky-cta__label">De <s>R$ 97,00</s> por</span>
       <strong>R$ 14,90 <span class="mobile-sticky-cta__off">85% OFF</span></strong>
     </div>
-    <a href="#planos" class="btn btn--primary btn--sm">Quero meu acesso</a>
+    <button type="button" class="btn btn--primary btn--sm" data-scroll-planos>Quero meu acesso</button>
   </div>
 
   <!-- POPUP DE UPSELL / DOWNGRADE (abre APENAS ao clicar no botão do Plano Básico) -->
@@ -999,7 +999,7 @@
   <!-- Aviso de Prévia (exibido apenas se o link real de checkout ainda não foi configurado em script.js) -->
   <div class="toast-notice" id="checkout-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 
 </html>

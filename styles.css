@@ -1542,8 +1542,11 @@ p {
   width: 100%;
   overflow: hidden;
   display: flex;
-  user-select: none;
   gap: 16px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .marquee-content {
@@ -1554,6 +1557,12 @@ p {
   gap: 16px;
   min-width: 100%;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .marquee-content img {
@@ -1563,16 +1572,21 @@ p {
   flex-shrink: 0;
   border-radius: 12px;
   margin: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @keyframes marqueeLeft {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% - 16px)); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-100% - 16px), 0, 0); }
 }
 
 @keyframes marqueeRight {
-  from { transform: translateX(calc(-100% - 16px)); }
-  to { transform: translateX(0); }
+  from { transform: translate3d(calc(-100% - 16px), 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
 }
 
 .marquee-wrapper--1 .marquee-content {
@@ -1650,10 +1664,6 @@ p {
   animation: marqueeLeft 18s linear infinite;
 }
 
-.marquee-wrapper--testimonials:hover .marquee-content {
-  animation-play-state: paused;
-}
-
 .marquee-wrapper--testimonials .marquee-content img {
   height: 300px;
   width: auto;
@@ -1690,22 +1700,41 @@ html, body {
   max-width: 100%;
 }
 
+@media (max-width: 768px) {
+  .marquee-wrapper--before-after .marquee-content {
+    animation-duration: 7s !important;
+    animation-play-state: running !important;
+  }
+
+  .marquee-wrapper--testimonials .marquee-content {
+    animation-duration: 8s !important;
+    animation-play-state: running !important;
+  }
+
+  .marquee-wrapper--1 .marquee-content {
+    animation-duration: 9s !important;
+    animation-play-state: running !important;
+  }
+
+  .marquee-wrapper--2 .marquee-content {
+    animation-duration: 8s !important;
+    animation-play-state: running !important;
+  }
+
+  .marquee-wrapper--3 .marquee-content {
+    animation-duration: 10s !important;
+    animation-play-state: running !important;
+  }
+}
+
 @media (max-width: 640px) {
   body { line-height: 1.5; }
   .container, .container--narrow { width: calc(100% - 40px); }
-
-  .marquee-wrapper--before-after .marquee-content {
-    animation: marqueeLeft 10s linear infinite;
-  }
 
   .marquee-wrapper--before-after .marquee-content img {
     height: 240px;
     width: auto;
     border-radius: 12px;
-  }
-
-  .marquee-wrapper--testimonials .marquee-content {
-    animation-duration: 9s;
   }
 
   .urgency-bar { padding: 0.5rem 0; }

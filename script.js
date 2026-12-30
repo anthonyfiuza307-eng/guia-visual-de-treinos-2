@@ -286,15 +286,30 @@ document.addEventListener("DOMContentLoaded", () => {
     if (doorEnterBtn) {
       doorEnterBtn.addEventListener("click", () => {
         doorOverlay.classList.add("is-closing");
+        doorOverlay.style.pointerEvents = "none";
         document.body.classList.remove("door-game-open");
+        document.body.style.overflowY = "auto";
+        document.body.style.overflowX = "hidden";
+        document.body.style.height = "auto";
         window.scrollTo(0, 0);
 
         setTimeout(() => {
           doorOverlay.classList.add("is-hidden");
+          doorOverlay.remove();
         }, 420);
       });
     }
   }
+
+  // 9. Rolagem suave direta para #planos (evita hash/reload que possa interferir)
+  document.querySelectorAll('a[href="#planos"]').forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      const planosSection = document.getElementById("planos");
+      if (!planosSection) return;
+      event.preventDefault();
+      planosSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
 });
 
 

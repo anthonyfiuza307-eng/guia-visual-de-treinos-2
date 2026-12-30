@@ -1903,7 +1903,8 @@ body.door-game-open {
 }
 
 .door-overlay.is-hidden {
-  display: none;
+  display: none !important;
+  pointer-events: none !important;
 }
 
 .door-overlay__inner {

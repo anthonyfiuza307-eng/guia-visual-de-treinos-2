@@ -1556,8 +1556,6 @@ p {
   align-items: center;
   gap: 16px;
   min-width: 100%;
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -1566,7 +1564,9 @@ p {
 }
 
 .marquee-content img {
+  display: block;
   width: 150px;
+  min-width: 150px;
   height: 150px;
   object-fit: cover;
   flex-shrink: 0;
@@ -1580,13 +1580,13 @@ p {
 }
 
 @keyframes marqueeLeft {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(calc(-100% - 16px), 0, 0); }
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - 16px)); }
 }
 
 @keyframes marqueeRight {
-  from { transform: translate3d(calc(-100% - 16px), 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
+  from { transform: translateX(calc(-100% - 16px)); }
+  to { transform: translateX(0); }
 }
 
 .marquee-wrapper--1 .marquee-content {
@@ -1646,8 +1646,10 @@ p {
 }
 
 .marquee-wrapper--before-after .marquee-content img {
-  height: 320px;
-  width: auto;
+  display: block;
+  width: 340px;
+  min-width: 340px;
+  height: 280px;
   max-width: none;
   object-fit: cover;
   flex-shrink: 0;
@@ -1665,8 +1667,10 @@ p {
 }
 
 .marquee-wrapper--testimonials .marquee-content img {
+  display: block;
+  width: 140px;
+  min-width: 140px;
   height: 300px;
-  width: auto;
   max-width: none;
   object-fit: contain;
   flex-shrink: 0;
@@ -1683,12 +1687,20 @@ p {
 
   .marquee-content img {
     width: 240px;
+    min-width: 240px;
     height: 240px;
   }
 
+  .marquee-wrapper--before-after .marquee-content img {
+    width: 340px;
+    min-width: 340px;
+    height: 280px;
+  }
+
   .marquee-wrapper--testimonials .marquee-content img {
+    width: 168px;
+    min-width: 168px;
     height: 360px;
-    width: auto;
   }
 }
 
@@ -1704,6 +1716,16 @@ html, body {
   .marquee-wrapper--before-after .marquee-content {
     animation-duration: 7s !important;
     animation-play-state: running !important;
+  }
+
+  .marquee-wrapper--before-after .marquee-content img {
+    display: block;
+    width: 240px;
+    min-width: 240px;
+    height: 240px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 12px;
   }
 
   .marquee-wrapper--testimonials .marquee-content {
@@ -1730,12 +1752,6 @@ html, body {
 @media (max-width: 640px) {
   body { line-height: 1.5; }
   .container, .container--narrow { width: calc(100% - 40px); }
-
-  .marquee-wrapper--before-after .marquee-content img {
-    height: 240px;
-    width: auto;
-    border-radius: 12px;
-  }
 
   .urgency-bar { padding: 0.5rem 0; }
   .urgency-bar__inner { gap: 0.3rem 0.6rem; font-size: 0.78rem; line-height: 1.3; }

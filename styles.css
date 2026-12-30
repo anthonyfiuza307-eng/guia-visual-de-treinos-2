@@ -1587,6 +1587,45 @@ p {
   animation: marqueeLeft 24s linear infinite;
 }
 
+/* Carrossel Antes x Depois (compacto e rápido) */
+.before-after-band {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 16px 0;
+  overflow: hidden;
+  background: #ffffff;
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.marquee-wrapper--before-after {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  gap: 12px;
+}
+
+.marquee-wrapper--before-after .marquee-content {
+  gap: 12px;
+  animation: marqueeLeft12 14s linear infinite;
+}
+
+.marquee-wrapper--before-after .marquee-content img {
+  height: 220px;
+  width: auto;
+  max-width: none;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 12px;
+  margin: 0;
+}
+
+@keyframes marqueeLeft12 {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - 12px)); }
+}
+
 /* Carrossel de Prints de Depoimentos */
 .marquee-wrapper--testimonials {
   padding: 12px 0 24px;
@@ -1639,6 +1678,20 @@ html, body {
 @media (max-width: 640px) {
   body { line-height: 1.5; }
   .container, .container--narrow { width: calc(100% - 40px); }
+
+  .marquee-wrapper--before-after .marquee-content {
+    animation: marqueeLeft12 10s linear infinite;
+  }
+
+  .marquee-wrapper--before-after .marquee-content img {
+    height: 165px;
+    width: auto;
+    border-radius: 10px;
+  }
+
+  .marquee-wrapper--testimonials .marquee-content {
+    animation-duration: 9s;
+  }
 
   .urgency-bar { padding: 0.5rem 0; }
   .urgency-bar__inner { gap: 0.3rem 0.6rem; font-size: 0.78rem; line-height: 1.3; }

@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         doorsGrid.classList.add("is-locked");
 
-        const losingDiscounts = ["49% OFF", "67% OFF"];
+        const losingDiscounts = ["40% OFF", "55% OFF"];
         let loseIndex = 0;
 
         doorCards.forEach((other) => {
@@ -270,10 +270,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
           if (other === card) {
             other.classList.add("is-winner");
-            if (rewardEl) rewardEl.textContent = "70% OFF";
+            if (rewardEl) rewardEl.textContent = "85% OFF";
           } else {
             other.classList.add("is-loser");
-            if (rewardEl) rewardEl.textContent = losingDiscounts[loseIndex++] || "49% OFF";
+            if (rewardEl) rewardEl.textContent = losingDiscounts[loseIndex++] || "40% OFF";
           }
         });
 
